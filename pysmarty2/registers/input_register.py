@@ -10,11 +10,19 @@ class InputRegister(BaseRegister):
         super().__init__(register_type='input_register', **kwargs)
         self.multiplier = kwargs.get('MULTIPLIER')
         self.unit_of_mesurement = kwargs.get('UNIT_OF_MESUREMENT')
+        self.signed = kwargs.get('SIGNED', False)
 
     @property
     def value(self):
-        """Register State With Multiplier."""
-        return round(self.state * self.multiplier, 2) if self.state else self.state
+        """Register state as a signed 16-bit value if SIGNED, with multiplier."""
+        if self.state is None:
+            return None
+        value = self.state
+        if self.signed and value >= 0x8000:
+            value -= 0x10000
+        if self.multiplier is None:
+            return value
+        return round(value * self.multiplier, 2)
 
     @property
     def state_name(self):

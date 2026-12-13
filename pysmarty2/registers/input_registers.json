@@ -55,21 +55,24 @@
         "ADDR": 18,
         "NAME": "T1-Supply air temperature",
         "MULTIPLIER": 0.1,
-        "UNIT_OF_MESUREMENT": "\u00b0C"
+        "UNIT_OF_MESUREMENT": "\u00b0C",
+        "SIGNED": true
     },
     {
         "ID": "IR_EXTRACT_AIR_TEMPERATURE",
         "ADDR": 19,
         "NAME": "T2-Extract air temperature",
         "MULTIPLIER": 0.1,
-        "UNIT_OF_MESUREMENT": "\u00b0C"
+        "UNIT_OF_MESUREMENT": "\u00b0C",
+        "SIGNED": true
     },
     {
         "ID": "IR_OUTDOOR_AIR_TEMPERATURE",
         "ADDR": 21,
         "NAME": "Outdoor air temperature",
         "MULTIPLIER": 0.1,
-        "UNIT_OF_MESUREMENT": "\u00b0C"
+        "UNIT_OF_MESUREMENT": "\u00b0C",
+        "SIGNED": true
     },
     {
         "ID": "IR_FILTERS_TIMER_DAYS_LEFT",
